@@ -149,7 +149,10 @@ function filter(category) {
     const grid = byId('cards')
     grid.replaceChildren()
     for (const item of venues) {
-        if (category !== 'All' && item.category !== category) continue
+       const minPrice = byId('min-price').value === '' ? 0 : Number(byId('min-price').value)
+const maxPrice = byId('max-price').value === '' ? Infinity : Number(byId('max-price').value)
+
+if ((category !== 'All' && item.category !== category) || item.dailyPrice < minPrice || item.dailyPrice > maxPrice) continue
         const card = element('article')
         card.className = 'card'
         const body = element('div')
